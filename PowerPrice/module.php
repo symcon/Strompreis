@@ -497,9 +497,15 @@ class PowerPrice extends IPSModuleStrict
         switch ($resolution) {
             case 15:
                 $energy = $data['energy']['todayQuarterHours'];
+                if (isset($data['energy']['tomorrowQuarterHours'])) {
+                    $energy = array_merge($energy, $data['energy']['tomorrowQuarterHours']);
+                }
                 break;
             case 60:
                 $energy = $data['energy']['todayHours'];
+                if (isset($data['energy']['tomorrowHours'])) {
+                    $energy = array_merge($energy, $data['energy']['tomorrowHours']);
+                }
                 break;
         }
         $result = [];
